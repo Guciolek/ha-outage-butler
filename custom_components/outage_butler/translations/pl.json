@@ -1,0 +1,383 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outage Butler",
+        "description": "Najpierw: po czym Home Assistant ma poznać, że nie ma prądu z sieci?",
+        "data": {"name": "Nazwa", "method": "Co pokazuje prąd w sieci"}
+      },
+      "grid_binary": {
+        "title": "Jak rozpoznać brak prądu",
+        "description": "Wybierz encję, która jest włączona, gdy w sieci jest prąd, na przykład „AC podłączone” ze stacji zasilania.",
+        "data": {
+          "grid_entity": "Encja",
+          "inverted": "Stan „włączony” oznacza brak prądu",
+          "unavailable_is_outage": "Niedostępna encja też oznacza brak prądu",
+          "outage_delay": "Odczekaj, zanim zgłosisz brak prądu",
+          "return_delay": "Odczekaj, zanim zgłosisz powrót prądu"
+        },
+        "data_description": {
+          "unavailable_is_outage": "Dla urządzenia zasilanego tylko z sieci, na przykład inteligentnego gniazdka.",
+          "return_delay": "Prąd często wraca na chwilę i znowu znika."
+        }
+      },
+      "grid_sensor": {
+        "title": "Jak rozpoznać brak prądu",
+        "description": "Wybierz moc albo napięcie na wejściu AC. Napięcie jest pewniejsze: bateria może pobierać 0 W, choć prąd w sieci jest.",
+        "data": {
+          "grid_entity": "Encja",
+          "threshold": "Najniższa wartość, gdy prąd w sieci jest",
+          "unavailable_is_outage": "Niedostępna encja też oznacza brak prądu",
+          "outage_delay": "Odczekaj, zanim zgłosisz brak prądu",
+          "return_delay": "Odczekaj, zanim zgłosisz powrót prądu"
+        },
+        "data_description": {
+          "threshold": "Dla mocy w watach na przykład 5, dla napięcia na przykład 100.",
+          "unavailable_is_outage": "Dla urządzenia zasilanego tylko z sieci, na przykład inteligentnego gniazdka.",
+          "return_delay": "Prąd często wraca na chwilę i znowu znika."
+        }
+      },
+      "grid_ups": {
+        "title": "Jak rozpoznać brak prądu",
+        "description": "Wybierz stan UPS, na przykład z integracji Network UPS Tools (NUT) albo APC UPS Daemon.",
+        "data": {
+          "grid_entity": "Encja",
+          "outage_delay": "Odczekaj, zanim zgłosisz brak prądu",
+          "return_delay": "Odczekaj, zanim zgłosisz powrót prądu"
+        },
+        "data_description": {
+          "return_delay": "Prąd często wraca na chwilę i znowu znika."
+        }
+      },
+      "battery": {
+        "title": "Bateria",
+        "description": "Stacja zasilania, magazyn energii albo UPS. Kolejne baterie zasilające te same urządzenia dodasz później. Dla osobnej baterii dodaj integrację jeszcze raz.",
+        "data": {
+          "name": "Nazwa",
+          "soc_entity": "Poziom naładowania (%)",
+          "capacity": "Pojemność",
+          "energy_entity": "Zgromadzona energia (zamiast pojemności)",
+          "power_entities": "Moc wyjściowa",
+          "discharge_negative": "Rozładowanie jest pokazywane jako liczba ujemna",
+          "reserve": "Poziom, przy którym bateria się wyłącza",
+          "efficiency": "Część energii, która dociera do urządzeń"
+        },
+        "data_description": {
+          "energy_entity": "Tylko jeśli bateria ma czujnik energii, która w niej teraz została.",
+          "power_entities": "Ile urządzenia pobierają z baterii. Zostaw puste dla UPS bez takiego czujnika albo dla baterii, która tylko zasila inną baterię z listy.",
+          "efficiency": "Falownik traci część energii: przy dużym obciążeniu dociera około 85%, poniżej 200 W 60-70%."
+        }
+      },
+      "devices": {
+        "title": "Urządzenia",
+        "description": "Wszystko tutaj jest opcjonalne.",
+        "data": {
+          "consumers": "Mierniki mocy urządzeń",
+          "essential": "Najważniejsze urządzenia",
+          "shed": "Wyłącz, gdy zabraknie prądu"
+        },
+        "data_description": {
+          "consumers": "Pokazują, co bierze najwięcej, i podpowiadają, co wyłączyć.",
+          "essential": "Widoczne na karcie, nigdy nie pojawią się w podpowiedziach.",
+          "shed": "Wyłączane na początku awarii i włączane po powrocie prądu. Zostaw puste, żeby nic nie wyłączać."
+        }
+      },
+      "notify": {
+        "title": "Powiadomienia",
+        "description": "Bez wybranego odbiorcy wiadomości pojawią się w powiadomieniach Home Assistanta.",
+        "data": {
+          "targets": "Wyślij do",
+          "quiet": "Godziny ciszy",
+          "quiet_start": "Cisza od",
+          "quiet_end": "Cisza do",
+          "quiet_allow": "Wysyłaj też w godzinach ciszy"
+        },
+        "data_description": {
+          "quiet_allow": "Reszta przyjdzie razem po zakończeniu ciszy. Wyłączenie, które zacznie się wcześniej, zostanie zapowiedziane od razu."
+        }
+      }
+    },
+    "error": {
+      "no_capacity": "Podaj pojemność albo wybierz czujnik zgromadzonej energii."
+    }
+  },
+  "config_subentries": {
+    "battery": {
+      "entry_type": "Bateria",
+      "initiate_flow": {"user": "Dodaj baterię", "reconfigure": "Zmień baterię"},
+      "step": {
+        "user": {
+          "title": "Bateria",
+          "description": "Dodaj baterię, która zasila te same urządzenia. Dla osobnej baterii dodaj integrację jeszcze raz.",
+          "data": {
+            "name": "Nazwa",
+            "soc_entity": "Poziom naładowania (%)",
+            "capacity": "Pojemność",
+            "energy_entity": "Zgromadzona energia (zamiast pojemności)",
+            "power_entities": "Moc wyjściowa",
+            "discharge_negative": "Rozładowanie jest pokazywane jako liczba ujemna",
+            "reserve": "Poziom, przy którym bateria się wyłącza",
+            "efficiency": "Część energii, która dociera do urządzeń"
+          },
+          "data_description": {
+            "energy_entity": "Tylko jeśli bateria ma czujnik energii, która w niej teraz została.",
+            "power_entities": "Ile urządzenia pobierają z baterii. Zostaw puste dla UPS bez takiego czujnika albo dla baterii, która tylko zasila inną baterię z listy.",
+            "efficiency": "Falownik traci część energii: przy dużym obciążeniu dociera około 85%, poniżej 200 W 60-70%."
+          }
+        },
+        "reconfigure": {
+          "title": "Bateria",
+          "data": {
+            "name": "Nazwa",
+            "soc_entity": "Poziom naładowania (%)",
+            "capacity": "Pojemność",
+            "energy_entity": "Zgromadzona energia (zamiast pojemności)",
+            "power_entities": "Moc wyjściowa",
+            "discharge_negative": "Rozładowanie jest pokazywane jako liczba ujemna",
+            "reserve": "Poziom, przy którym bateria się wyłącza",
+            "efficiency": "Część energii, która dociera do urządzeń"
+          },
+          "data_description": {
+            "energy_entity": "Tylko jeśli bateria ma czujnik energii, która w niej teraz została.",
+            "power_entities": "Ile urządzenia pobierają z baterii. Zostaw puste dla UPS bez takiego czujnika albo dla baterii, która tylko zasila inną baterię z listy.",
+            "efficiency": "Falownik traci część energii: przy dużym obciążeniu dociera około 85%, poniżej 200 W 60-70%."
+          }
+        }
+      },
+      "error": {
+        "no_capacity": "Podaj pojemność albo wybierz czujnik zgromadzonej energii."
+      },
+      "abort": {"reconfigure_successful": "Bateria zmieniona."}
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ustawienia",
+        "description": "Outage Butler jest darmowy. Jeśli Ci pomaga, możesz go wesprzeć: {links}",
+        "menu_options": {
+          "announced": "Zapowiedziane wyłączenia",
+          "warnings": "Ostrzeżenia i lodówka",
+          "devices": "Urządzenia",
+          "notify": "Powiadomienia",
+          "notify_extra": "Dodatkowe dane powiadomień",
+          "grid": "Jak rozpoznać brak prądu"
+        }
+      },
+      "grid": {
+        "title": "Jak rozpoznać brak prądu",
+        "data": {"method": "Co pokazuje prąd w sieci"}
+      },
+      "grid_binary": {
+        "title": "Jak rozpoznać brak prądu",
+        "description": "Wybierz encję, która jest włączona, gdy w sieci jest prąd, na przykład „AC podłączone” ze stacji zasilania.",
+        "data": {
+          "grid_entity": "Encja",
+          "inverted": "Stan „włączony” oznacza brak prądu",
+          "unavailable_is_outage": "Niedostępna encja też oznacza brak prądu",
+          "outage_delay": "Odczekaj, zanim zgłosisz brak prądu",
+          "return_delay": "Odczekaj, zanim zgłosisz powrót prądu"
+        },
+        "data_description": {
+          "unavailable_is_outage": "Dla urządzenia zasilanego tylko z sieci, na przykład inteligentnego gniazdka.",
+          "return_delay": "Prąd często wraca na chwilę i znowu znika."
+        }
+      },
+      "grid_sensor": {
+        "title": "Jak rozpoznać brak prądu",
+        "description": "Wybierz moc albo napięcie na wejściu AC. Napięcie jest pewniejsze: bateria może pobierać 0 W, choć prąd w sieci jest.",
+        "data": {
+          "grid_entity": "Encja",
+          "threshold": "Najniższa wartość, gdy prąd w sieci jest",
+          "unavailable_is_outage": "Niedostępna encja też oznacza brak prądu",
+          "outage_delay": "Odczekaj, zanim zgłosisz brak prądu",
+          "return_delay": "Odczekaj, zanim zgłosisz powrót prądu"
+        },
+        "data_description": {
+          "threshold": "Dla mocy w watach na przykład 5, dla napięcia na przykład 100.",
+          "unavailable_is_outage": "Dla urządzenia zasilanego tylko z sieci, na przykład inteligentnego gniazdka.",
+          "return_delay": "Prąd często wraca na chwilę i znowu znika."
+        }
+      },
+      "grid_ups": {
+        "title": "Jak rozpoznać brak prądu",
+        "description": "Wybierz stan UPS, na przykład z integracji Network UPS Tools (NUT) albo APC UPS Daemon.",
+        "data": {
+          "grid_entity": "Encja",
+          "outage_delay": "Odczekaj, zanim zgłosisz brak prądu",
+          "return_delay": "Odczekaj, zanim zgłosisz powrót prądu"
+        },
+        "data_description": {
+          "return_delay": "Prąd często wraca na chwilę i znowu znika."
+        }
+      },
+      "devices": {
+        "title": "Urządzenia",
+        "description": "Wszystko tutaj jest opcjonalne.",
+        "data": {
+          "consumers": "Mierniki mocy urządzeń",
+          "essential": "Najważniejsze urządzenia",
+          "shed": "Wyłącz, gdy zabraknie prądu"
+        },
+        "data_description": {
+          "consumers": "Pokazują, co bierze najwięcej, i podpowiadają, co wyłączyć.",
+          "essential": "Widoczne na karcie, nigdy nie pojawią się w podpowiedziach.",
+          "shed": "Wyłączane na początku awarii i włączane po powrocie prądu. Zostaw puste, żeby nic nie wyłączać."
+        }
+      },
+      "notify": {
+        "title": "Powiadomienia",
+        "description": "Bez wybranego odbiorcy wiadomości pojawią się w powiadomieniach Home Assistanta.",
+        "data": {
+          "targets": "Wyślij do",
+          "quiet": "Godziny ciszy",
+          "quiet_start": "Cisza od",
+          "quiet_end": "Cisza do",
+          "quiet_allow": "Wysyłaj też w godzinach ciszy"
+        },
+        "data_description": {
+          "quiet_allow": "Reszta przyjdzie razem po zakończeniu ciszy. Wyłączenie, które zacznie się wcześniej, zostanie zapowiedziane od razu."
+        }
+      },
+      "notify_extra": {
+        "title": "Dodatkowe dane powiadomień",
+        "description": "Opcjonalne dane dla każdego odbiorcy, takie same jak `data` w akcji powiadomienia. Przykład: `priority: high`"
+      },
+      "warnings": {
+        "title": "Ostrzeżenia i lodówka",
+        "description": "Procenty dotyczą wszystkich baterii razem. Wpisz 0, żeby wyłączyć wiadomość.",
+        "data": {
+          "warn_first": "Pierwsze ostrzeżenie",
+          "warn_second": "Drugie ostrzeżenie",
+          "critical": "Bateria prawie pusta",
+          "critical_actions": "Zrób to, gdy bateria jest prawie pusta",
+          "fridge_hours": "Przypomnij o lodówce po"
+        },
+        "data_description": {
+          "critical": "Ustaw powyżej poziomu, przy którym bateria się wyłącza.",
+          "critical_actions": "Na przykład bezpieczne wyłączenie serwera. Uruchamia się raz w każdej awarii, nigdy w teście."
+        }
+      },
+      "announced": {
+        "title": "Zapowiedziane wyłączenia",
+        "description": "Wybierz kalendarz albo czujniki integracji, która zna plany Twojego operatora sieci, lub podaj adres iCal.",
+        "data": {
+          "sources": "Kalendarze i czujniki",
+          "ics_url": "Adres iCal (ICS)",
+          "filter": "Tylko wydarzenia z tymi słowami",
+          "all_day": "Uwzględnij wydarzenia całodniowe",
+          "warn_hours": "Ostrzeż przed wyłączeniem",
+          "prepare_hours": "Przygotuj się przed wyłączeniem",
+          "prepare_actions": "Jak się przygotować",
+          "after_actions": "Zrób to, gdy będzie po wszystkim"
+        },
+        "data_description": {
+          "filter": "Oddziel słowa przecinkami. Przydatne, gdy w kalendarzu są też inne wydarzenia.",
+          "all_day": "Integracje często zapisują tak uwagi, dlatego są pomijane.",
+          "prepare_actions": "Na przykład naładuj baterię z sieci pełną mocą.",
+          "after_actions": "Na przykład przywróć zwykłe ładowanie."
+        }
+      }
+    },
+    "error": {
+      "bad_action": "Ta akcja nie jest kompletna.",
+      "bad_ics": "Pod tym adresem nie ma kalendarza iCal.",
+      "bad_extra": "Wpisz dane w postaci klucz: wartość."
+    }
+  },
+  "selector": {
+    "method": {
+      "options": {
+        "binary": "Encja włączona albo wyłączona",
+        "sensor": "Moc albo napięcie na wejściu AC",
+        "ups": "Stan UPS"
+      }
+    },
+    "message": {
+      "options": {
+        "outage_started": "Brak prądu",
+        "outage_ended": "Prąd wrócił",
+        "low_battery": "Niski poziom baterii",
+        "critical_battery": "Bateria prawie pusta",
+        "fridge_reminder": "Przypomnienie o lodówce",
+        "outage_announced": "Zapowiedziane wyłączenie",
+        "return_expected": "Nowa godzina powrotu prądu"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "outage": {"name": "Brak prądu", "state": {"off": "Nie", "on": "Tak"}}
+    },
+    "event": {
+      "events": {
+        "name": "Zdarzenia",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "outage_started": "Brak prądu",
+              "outage_ended": "Prąd wrócił",
+              "low_battery": "Niski poziom baterii",
+              "critical_battery": "Bateria prawie pusta",
+              "fridge_reminder": "Przypomnienie o lodówce",
+              "outage_announced": "Zapowiedziane wyłączenie",
+              "return_expected": "Nowa godzina powrotu prądu",
+              "test_started": "Początek testu",
+              "test_ended": "Koniec testu"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stan",
+        "state": {
+          "grid": "Prąd z sieci",
+          "outage": "Brak prądu",
+          "test": "Test",
+          "no_data": "Brak danych"
+        }
+      },
+      "battery": {"name": "Bateria"},
+      "runtime": {"name": "Bateria wystarczy na"},
+      "load": {"name": "Średni pobór"},
+      "outage_duration": {"name": "Czas trwania awarii"},
+      "energy_used": {"name": "Energia zużyta w awarii"},
+      "top_consumer": {"name": "Największy odbiornik"},
+      "next_announced": {"name": "Najbliższe zapowiedziane wyłączenie"},
+      "last_outage": {"name": "Ostatnia awaria"}
+    }
+  },
+  "exceptions": {
+    "choose_entry": {"message": "Wybierz, którego Outage Butlera użyć."},
+    "outage_now": {"message": "Trwa prawdziwa awaria."},
+    "test_now": {"message": "Test już trwa."},
+    "no_test": {"message": "Żaden test nie trwa."},
+    "nothing_to_restore": {"message": "Nie ma czego włączać z powrotem."}
+  },
+  "services": {
+    "start_test": {
+      "name": "Rozpocznij test",
+      "description": "Wysyła przykładowe powiadomienia z napisem TEST. Nic nie zostaje wyłączone.",
+      "fields": {
+        "minutes": {"name": "Minuty", "description": "Jak długo trwa test."},
+        "config_entry": {"name": "Outage Butler", "description": "Potrzebne tylko, gdy jest więcej niż jeden."}
+      }
+    },
+    "end_test": {
+      "name": "Zakończ test",
+      "description": "Kończy test wcześniej.",
+      "fields": {
+        "config_entry": {"name": "Outage Butler", "description": "Potrzebne tylko, gdy jest więcej niż jeden."}
+      }
+    },
+    "restore_now": {
+      "name": "Włącz urządzenia z powrotem",
+      "description": "Włącza to, co zostało wyłączone podczas awarii, bez czekania na prąd z sieci.",
+      "fields": {
+        "config_entry": {"name": "Outage Butler", "description": "Potrzebne tylko, gdy jest więcej niż jeden."}
+      }
+    }
+  }
+}

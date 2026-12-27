@@ -1,0 +1,25 @@
+start_test:
+  fields:
+    minutes:
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 60
+          unit_of_measurement: min
+    config_entry:
+      selector:
+        config_entry:
+          integration: outage_butler
+end_test:
+  fields:
+    config_entry:
+      selector:
+        config_entry:
+          integration: outage_butler
+restore_now:
+  fields:
+    config_entry:
+      selector:
+        config_entry:
+          integration: outage_butler

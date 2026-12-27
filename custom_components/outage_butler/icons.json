@@ -1,0 +1,24 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "outage": {"default": "mdi:transmission-tower", "state": {"on": "mdi:transmission-tower-off"}}
+    },
+    "event": {"events": {"default": "mdi:bell-ring"}},
+    "sensor": {
+      "status": {
+        "default": "mdi:transmission-tower",
+        "state": {"outage": "mdi:transmission-tower-off", "test": "mdi:test-tube", "no_data": "mdi:help-circle-outline"}
+      },
+      "runtime": {"default": "mdi:battery-clock"},
+      "outage_duration": {"default": "mdi:timer-outline"},
+      "top_consumer": {"default": "mdi:podium-gold"},
+      "next_announced": {"default": "mdi:calendar-alert"},
+      "last_outage": {"default": "mdi:history"}
+    }
+  },
+  "services": {
+    "start_test": {"service": "mdi:test-tube"},
+    "end_test": {"service": "mdi:test-tube-off"},
+    "restore_now": {"service": "mdi:restore"}
+  }
+}

@@ -1,0 +1,54 @@
+name: My battery works / Moja bateria działa
+description: Tell others which battery works. / Napisz, która bateria działa.
+title: "Works with: "
+labels: [compatibility]
+body:
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+      description: Settings → About
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Outage Butler version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: battery
+    attributes:
+      label: Battery, power station or UPS (brand and model)
+    validations:
+      required: true
+  - type: input
+    id: integration
+    attributes:
+      label: Integration that connects the battery to Home Assistant
+      placeholder: NUT, Victron, EcoFlow from HACS...
+    validations:
+      required: true
+  - type: dropdown
+    id: tested
+    attributes:
+      label: How was it tested?
+      options:
+        - A real power outage
+        - I unplugged the battery from the grid
+        - Only the test button
+        - Only the setup and the card
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Which entities did you choose?
+      description: How the grid is detected, charge level, output power. This helps others with the same battery.
+    validations:
+      required: true
+  - type: textarea
+    id: accuracy
+    attributes:
+      label: Was the time left about right? Anything odd?

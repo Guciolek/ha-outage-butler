@@ -1,0 +1,52 @@
+name: Bug report / Zgłoszenie błędu
+description: Something does not work. English or Polish. / Coś nie działa. Po polsku lub angielsku.
+labels: [bug]
+body:
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+      description: Settings → About
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Outage Butler version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: battery
+    attributes:
+      label: Battery, power station or UPS (brand and model)
+    validations:
+      required: true
+  - type: input
+    id: integration
+    attributes:
+      label: Integration that connects the battery to Home Assistant
+      placeholder: NUT, Victron, EcoFlow from HACS...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+      description: Was it a real outage, a test, or normal power from the grid?
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >-
+        Settings → Devices & services → Outage Butler → ⋮ → Download diagnostics. Drag the file here.
+        Notification targets and the iCal address are removed from it, but names of your entities stay.
+        Look through the file before you post it.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Lines with outage_butler from Settings → System → Logs, if there are any.
+      render: text

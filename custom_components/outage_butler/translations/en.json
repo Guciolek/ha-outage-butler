@@ -1,0 +1,383 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outage Butler",
+        "description": "First: how can Home Assistant tell that there is no power from the grid?",
+        "data": {"name": "Name", "method": "What shows the grid"}
+      },
+      "grid_binary": {
+        "title": "How to tell that the grid is off",
+        "description": "Choose an entity that is on when there is power from the grid, for example \"AC plugged in\" of a power station.",
+        "data": {
+          "grid_entity": "Entity",
+          "inverted": "On means that the grid is off",
+          "unavailable_is_outage": "An unavailable entity also means an outage",
+          "outage_delay": "Wait before reporting an outage",
+          "return_delay": "Wait before reporting that power is back"
+        },
+        "data_description": {
+          "unavailable_is_outage": "For a device that is powered only from the grid, for example a smart plug.",
+          "return_delay": "Power often comes back for a moment and goes off again."
+        }
+      },
+      "grid_sensor": {
+        "title": "How to tell that the grid is off",
+        "description": "Choose the power or voltage at the AC input. Voltage is safer: a battery may take 0 W although the grid is there.",
+        "data": {
+          "grid_entity": "Entity",
+          "threshold": "Lowest value with the grid on",
+          "unavailable_is_outage": "An unavailable entity also means an outage",
+          "outage_delay": "Wait before reporting an outage",
+          "return_delay": "Wait before reporting that power is back"
+        },
+        "data_description": {
+          "threshold": "For power in watts, for example 5. For voltage, for example 100.",
+          "unavailable_is_outage": "For a device that is powered only from the grid, for example a smart plug.",
+          "return_delay": "Power often comes back for a moment and goes off again."
+        }
+      },
+      "grid_ups": {
+        "title": "How to tell that the grid is off",
+        "description": "Choose the status of the UPS, for example from Network UPS Tools (NUT) or APC UPS Daemon.",
+        "data": {
+          "grid_entity": "Entity",
+          "outage_delay": "Wait before reporting an outage",
+          "return_delay": "Wait before reporting that power is back"
+        },
+        "data_description": {
+          "return_delay": "Power often comes back for a moment and goes off again."
+        }
+      },
+      "battery": {
+        "title": "Battery",
+        "description": "A power station, a home battery or a UPS. More batteries that supply the same devices can be added later. For a separate one, add the integration again.",
+        "data": {
+          "name": "Name",
+          "soc_entity": "Charge level (%)",
+          "capacity": "Capacity",
+          "energy_entity": "Stored energy (instead of capacity)",
+          "power_entities": "Output power",
+          "discharge_negative": "Discharging is shown as a negative number",
+          "reserve": "Level at which the battery switches off",
+          "efficiency": "Share of the energy that reaches the devices"
+        },
+        "data_description": {
+          "energy_entity": "Only if your battery has a sensor with the energy left in it now.",
+          "power_entities": "What the devices take from the battery. Leave empty for a UPS without this sensor, or for a battery that only feeds another battery on the list.",
+          "efficiency": "Inverters lose part of the energy: about 85% arrives at a high load, 60-70% below 200 W."
+        }
+      },
+      "devices": {
+        "title": "Devices",
+        "description": "Everything here is optional.",
+        "data": {
+          "consumers": "Power meters of devices",
+          "essential": "Essential devices",
+          "shed": "Switch off in an outage"
+        },
+        "data_description": {
+          "consumers": "Used to show what takes the most and to advise what to switch off.",
+          "essential": "Shown on the card and never named in the advice.",
+          "shed": "Switched off when an outage starts and back on when it ends. Leave empty to switch nothing."
+        }
+      },
+      "notify": {
+        "title": "Notifications",
+        "description": "Without a target the messages appear in the notifications of Home Assistant.",
+        "data": {
+          "targets": "Send to",
+          "quiet": "Quiet hours",
+          "quiet_start": "Quiet from",
+          "quiet_end": "Quiet until",
+          "quiet_allow": "Send also in quiet hours"
+        },
+        "data_description": {
+          "quiet_allow": "Everything else is sent together when the quiet hours end. A planned outage that starts before that is announced right away."
+        }
+      }
+    },
+    "error": {
+      "no_capacity": "Enter the capacity or choose a sensor with the stored energy."
+    }
+  },
+  "config_subentries": {
+    "battery": {
+      "entry_type": "Battery",
+      "initiate_flow": {"user": "Add battery", "reconfigure": "Change battery"},
+      "step": {
+        "user": {
+          "title": "Battery",
+          "description": "Add a battery that supplies the same devices. For a separate one, add the integration again.",
+          "data": {
+            "name": "Name",
+            "soc_entity": "Charge level (%)",
+            "capacity": "Capacity",
+            "energy_entity": "Stored energy (instead of capacity)",
+            "power_entities": "Output power",
+            "discharge_negative": "Discharging is shown as a negative number",
+            "reserve": "Level at which the battery switches off",
+            "efficiency": "Share of the energy that reaches the devices"
+          },
+          "data_description": {
+            "energy_entity": "Only if your battery has a sensor with the energy left in it now.",
+            "power_entities": "What the devices take from the battery. Leave empty for a UPS without this sensor, or for a battery that only feeds another battery on the list.",
+            "efficiency": "Inverters lose part of the energy: about 85% arrives at a high load, 60-70% below 200 W."
+          }
+        },
+        "reconfigure": {
+          "title": "Battery",
+          "data": {
+            "name": "Name",
+            "soc_entity": "Charge level (%)",
+            "capacity": "Capacity",
+            "energy_entity": "Stored energy (instead of capacity)",
+            "power_entities": "Output power",
+            "discharge_negative": "Discharging is shown as a negative number",
+            "reserve": "Level at which the battery switches off",
+            "efficiency": "Share of the energy that reaches the devices"
+          },
+          "data_description": {
+            "energy_entity": "Only if your battery has a sensor with the energy left in it now.",
+            "power_entities": "What the devices take from the battery. Leave empty for a UPS without this sensor, or for a battery that only feeds another battery on the list.",
+            "efficiency": "Inverters lose part of the energy: about 85% arrives at a high load, 60-70% below 200 W."
+          }
+        }
+      },
+      "error": {
+        "no_capacity": "Enter the capacity or choose a sensor with the stored energy."
+      },
+      "abort": {"reconfigure_successful": "Battery changed."}
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "description": "Outage Butler is free. If it helps you, you can support it: {links}",
+        "menu_options": {
+          "announced": "Announced outages",
+          "warnings": "Warnings and fridge",
+          "devices": "Devices",
+          "notify": "Notifications",
+          "notify_extra": "Extra data for notifications",
+          "grid": "How to tell that the grid is off"
+        }
+      },
+      "grid": {
+        "title": "How to tell that the grid is off",
+        "data": {"method": "What shows the grid"}
+      },
+      "grid_binary": {
+        "title": "How to tell that the grid is off",
+        "description": "Choose an entity that is on when there is power from the grid, for example \"AC plugged in\" of a power station.",
+        "data": {
+          "grid_entity": "Entity",
+          "inverted": "On means that the grid is off",
+          "unavailable_is_outage": "An unavailable entity also means an outage",
+          "outage_delay": "Wait before reporting an outage",
+          "return_delay": "Wait before reporting that power is back"
+        },
+        "data_description": {
+          "unavailable_is_outage": "For a device that is powered only from the grid, for example a smart plug.",
+          "return_delay": "Power often comes back for a moment and goes off again."
+        }
+      },
+      "grid_sensor": {
+        "title": "How to tell that the grid is off",
+        "description": "Choose the power or voltage at the AC input. Voltage is safer: a battery may take 0 W although the grid is there.",
+        "data": {
+          "grid_entity": "Entity",
+          "threshold": "Lowest value with the grid on",
+          "unavailable_is_outage": "An unavailable entity also means an outage",
+          "outage_delay": "Wait before reporting an outage",
+          "return_delay": "Wait before reporting that power is back"
+        },
+        "data_description": {
+          "threshold": "For power in watts, for example 5. For voltage, for example 100.",
+          "unavailable_is_outage": "For a device that is powered only from the grid, for example a smart plug.",
+          "return_delay": "Power often comes back for a moment and goes off again."
+        }
+      },
+      "grid_ups": {
+        "title": "How to tell that the grid is off",
+        "description": "Choose the status of the UPS, for example from Network UPS Tools (NUT) or APC UPS Daemon.",
+        "data": {
+          "grid_entity": "Entity",
+          "outage_delay": "Wait before reporting an outage",
+          "return_delay": "Wait before reporting that power is back"
+        },
+        "data_description": {
+          "return_delay": "Power often comes back for a moment and goes off again."
+        }
+      },
+      "devices": {
+        "title": "Devices",
+        "description": "Everything here is optional.",
+        "data": {
+          "consumers": "Power meters of devices",
+          "essential": "Essential devices",
+          "shed": "Switch off in an outage"
+        },
+        "data_description": {
+          "consumers": "Used to show what takes the most and to advise what to switch off.",
+          "essential": "Shown on the card and never named in the advice.",
+          "shed": "Switched off when an outage starts and back on when it ends. Leave empty to switch nothing."
+        }
+      },
+      "notify": {
+        "title": "Notifications",
+        "description": "Without a target the messages appear in the notifications of Home Assistant.",
+        "data": {
+          "targets": "Send to",
+          "quiet": "Quiet hours",
+          "quiet_start": "Quiet from",
+          "quiet_end": "Quiet until",
+          "quiet_allow": "Send also in quiet hours"
+        },
+        "data_description": {
+          "quiet_allow": "Everything else is sent together when the quiet hours end. A planned outage that starts before that is announced right away."
+        }
+      },
+      "notify_extra": {
+        "title": "Extra data for notifications",
+        "description": "Optional extra data for each target, the same as `data` in a notify action. Example: `priority: high`"
+      },
+      "warnings": {
+        "title": "Warnings and fridge",
+        "description": "Percentages are the charge of all batteries together. Enter 0 to turn a message off.",
+        "data": {
+          "warn_first": "First warning",
+          "warn_second": "Second warning",
+          "critical": "Battery almost empty",
+          "critical_actions": "Do this when the battery is almost empty",
+          "fridge_hours": "Remind about the fridge after"
+        },
+        "data_description": {
+          "critical": "Set it above the level at which the battery switches off.",
+          "critical_actions": "For example a safe shutdown of a server. Runs once in every outage, never in a test."
+        }
+      },
+      "announced": {
+        "title": "Announced outages",
+        "description": "Choose the calendar or sensors of an integration that knows the plans of your grid operator, or enter an iCal address.",
+        "data": {
+          "sources": "Calendars and sensors",
+          "ics_url": "iCal address (ICS)",
+          "filter": "Only events with these words",
+          "all_day": "Include all-day events",
+          "warn_hours": "Warn before the outage",
+          "prepare_hours": "Prepare before the outage",
+          "prepare_actions": "How to prepare",
+          "after_actions": "Do this when it is over"
+        },
+        "data_description": {
+          "filter": "Separate words with commas. Useful for a calendar that also holds other events.",
+          "all_day": "Integrations often use them for remarks, so they are skipped.",
+          "prepare_actions": "For example charge the battery from the grid at full power.",
+          "after_actions": "For example set the usual charging again."
+        }
+      }
+    },
+    "error": {
+      "bad_action": "This action is not complete.",
+      "bad_ics": "This address does not return an iCal calendar.",
+      "bad_extra": "Enter the data as key: value."
+    }
+  },
+  "selector": {
+    "method": {
+      "options": {
+        "binary": "An entity that is on or off",
+        "sensor": "Power or voltage at the AC input",
+        "ups": "Status of a UPS"
+      }
+    },
+    "message": {
+      "options": {
+        "outage_started": "Power outage",
+        "outage_ended": "Power is back",
+        "low_battery": "Low battery",
+        "critical_battery": "Battery almost empty",
+        "fridge_reminder": "Fridge reminder",
+        "outage_announced": "Announced outage",
+        "return_expected": "New time when power is expected back"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "outage": {"name": "Power outage", "state": {"off": "No", "on": "Yes"}}
+    },
+    "event": {
+      "events": {
+        "name": "Events",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "outage_started": "Power outage",
+              "outage_ended": "Power is back",
+              "low_battery": "Low battery",
+              "critical_battery": "Battery almost empty",
+              "fridge_reminder": "Fridge reminder",
+              "outage_announced": "Announced outage",
+              "return_expected": "New time when power is expected back",
+              "test_started": "Test started",
+              "test_ended": "Test ended"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "grid": "Power from the grid",
+          "outage": "Power outage",
+          "test": "Test",
+          "no_data": "No data"
+        }
+      },
+      "battery": {"name": "Battery"},
+      "runtime": {"name": "Battery lasts for"},
+      "load": {"name": "Average load"},
+      "outage_duration": {"name": "Outage duration"},
+      "energy_used": {"name": "Energy used in outage"},
+      "top_consumer": {"name": "Biggest consumer"},
+      "next_announced": {"name": "Next announced outage"},
+      "last_outage": {"name": "Last outage"}
+    }
+  },
+  "exceptions": {
+    "choose_entry": {"message": "Choose which Outage Butler to use."},
+    "outage_now": {"message": "There is a real outage now."},
+    "test_now": {"message": "A test is already running."},
+    "no_test": {"message": "No test is running."},
+    "nothing_to_restore": {"message": "There is nothing to switch back on."}
+  },
+  "services": {
+    "start_test": {
+      "name": "Start test",
+      "description": "Sends sample notifications marked TEST. Nothing is switched off.",
+      "fields": {
+        "minutes": {"name": "Minutes", "description": "How long the test lasts."},
+        "config_entry": {"name": "Outage Butler", "description": "Needed only when there is more than one."}
+      }
+    },
+    "end_test": {
+      "name": "End test",
+      "description": "Ends the test early.",
+      "fields": {
+        "config_entry": {"name": "Outage Butler", "description": "Needed only when there is more than one."}
+      }
+    },
+    "restore_now": {
+      "name": "Switch devices back on",
+      "description": "Switches back on what was switched off in the outage, without waiting for the grid.",
+      "fields": {
+        "config_entry": {"name": "Outage Butler", "description": "Needed only when there is more than one."}
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "domain": "outage_butler",
+  "name": "Outage Butler",
+  "after_dependencies": ["calendar", "lovelace", "notify"],
+  "categories": ["energy"],
+  "codeowners": ["@Guciolek"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/Guciolek/ha-outage-butler",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Guciolek/ha-outage-butler/issues",
+  "requirements": ["ical>=9.1.0"],
+  "version": "0.1.0"
+}
