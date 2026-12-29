@@ -104,8 +104,3 @@ DEFAULTS = {
     CONF_PREPARE_ACTIONS: [],
     CONF_AFTER_ACTIONS: [],
 }
-
-DONATE_LINKS = (
-    "[buycoffee.to](https://buycoffee.to/guciolek) · "
-    "[Buy Me a Coffee](https://buymeacoffee.com/guciolek)"
-)

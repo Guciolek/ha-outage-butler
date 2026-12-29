@@ -78,7 +78,6 @@ from .const import (
     CONF_WARN_SECOND,
     DEFAULTS,
     DOMAIN,
-    DONATE_LINKS,
     MESSAGES,
     METHOD_BINARY,
     METHOD_SENSOR,
@@ -430,7 +429,6 @@ class OutageButlerOptionsFlow(OptionsFlow):
         return self.async_show_menu(
             step_id="init",
             menu_options=menu,
-            description_placeholders={"links": DONATE_LINKS},
         )
 
     @callback
