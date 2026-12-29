@@ -154,7 +154,6 @@
     "step": {
       "init": {
         "title": "Settings",
-        "description": "Outage Butler is free. If it helps you, you can support it: {links}",
         "menu_options": {
           "announced": "Announced outages",
           "warnings": "Warnings and fridge",

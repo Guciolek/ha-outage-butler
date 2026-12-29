@@ -154,7 +154,6 @@
     "step": {
       "init": {
         "title": "Ustawienia",
-        "description": "Outage Butler jest darmowy. Jeśli Ci pomaga, możesz go wesprzeć: {links}",
         "menu_options": {
           "announced": "Zapowiedziane wyłączenia",
           "warnings": "Ostrzeżenia i lodówka",

@@ -602,6 +602,8 @@ async def test_options(hass, home):
     async def open_form(step):
         result = await options.async_init(home.entry.entry_id)
         assert result["type"] is FlowResultType.MENU
+        # HACS rule: no promotional links in config or options dialogs.
+        assert not result.get("description_placeholders")
         return await options.async_configure(result["flow_id"], {"next_step_id": step})
 
     result = await open_form("announced")
